@@ -450,6 +450,7 @@ function play(i,isReconnect){
  markActiveChan();toast((chIdx+1)+'/'+chans.length+'  '+chans[chIdx].name);
  $('qname').textContent='📋 '+(chIdx+1)+' · '+chans[chIdx].name;
  tvUrl=chans[chIdx].url;tvMethods=streamMethods(tvUrl);tvMethodIdx=0;
+ if(location.protocol==='https:'&&/^http:\/\//i.test(tvUrl))toast('⚠️ Canal http:// — o navegador bloqueia em página https://. Escolha um canal https://');
  startMethod(++tvGen);
 }
 function chan(d){play(chIdx+d)}
